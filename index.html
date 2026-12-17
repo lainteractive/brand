@@ -1,53 +1,282 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="stylesheet.css">
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LA Interactive</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LA Interactive</title>
+<meta name="claude:search" content="A one-page website for a private technology holding company. It describes the industries the company builds software in and how it runs its products, with a contact section. Dark, minimal corporate site with a slowly turning wireframe cube.">
+<meta name="description" content="LA Interactive is a privately held technology company that builds and runs software products across real estate technology, AI media, mobile apps and consumer commerce.">
+<meta property="og:title" content="LA Interactive">
+<meta property="og:description" content="A privately held technology company that builds and runs software products across several industries.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lainteractive.co/">
+<meta name="theme-color" content="#0b0d10">
+<link rel="canonical" href="https://lainteractive.co/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0d10'/%3E%3Cpath d='M16 5l10 5.5v11L16 27 6 21.5v-11z' fill='none' stroke='%23ff4438' stroke-width='2'/%3E%3Cpath d='M16 11l5 2.8v5.6L16 22l-5-2.6v-5.6z' fill='none' stroke='%236f9fd8' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0b0d10;--bg2:#111419;--line:#232832;--ink:#f3f4f6;--mute:#a3a9b4;--dim:#7b828e;
+  --red:#ff4438;--blue:#6f9fd8;
+  --display:"Inter Tight","Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --w:1200px;--pad:clamp(20px,5vw,48px);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.02em;margin:0}
+p{margin:0}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 var(--pad)}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+
+/* Header */
+header{position:sticky;top:0;z-index:10;background:rgba(11,13,16,.85);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.scrolled{border-bottom-color:var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:-.01em;white-space:nowrap}
+.brand svg{width:26px;height:26px;flex:none}
+nav{display:flex;align-items:center;gap:28px;font-size:15px}
+nav a{text-decoration:none;color:var(--mute);transition:color .15s}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:8px;font:500 15px/1 var(--body);text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.solid:hover{background:#fff;color:var(--bg)}
+.btn.ghost{border:1px solid #333a46;color:var(--ink)}
+.btn.ghost:hover{border-color:#4a5262;background:var(--bg2)}
+nav .btn{min-height:40px;padding:0 16px}
+@media(max-width:700px){header nav a:not(.btn){display:none}}
+
+/* Hero */
+.hero{position:relative;padding:clamp(48px,9vw,112px) 0 clamp(64px,10vw,120px);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.35;mask-image:radial-gradient(ellipse 65% 70% at 72% 45%,#000 10%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 65% 70% at 72% 45%,#000 10%,transparent 75%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:clamp(32px,5vw,72px)}
+.hero h1{font-size:clamp(40px,6vw,74px);line-height:1.02;max-width:12ch}
+.lede{margin-top:24px;font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:36em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+
+/* Cube, a nod to the original nested-cube logo */
+.stage{position:relative;--u:clamp(190px,28vw,330px);display:grid;place-items:center;width:100%;max-width:460px;aspect-ratio:1;justify-self:end;perspective:1100px}
+.cube{--s:var(--u);--h:calc(var(--s) / 2);position:absolute;width:var(--s);height:var(--s);transform-style:preserve-3d;animation:spin 36s linear infinite}
+.cube.c2{--s:calc(var(--u) * .74);animation-duration:28s;animation-direction:reverse}
+.cube.c3{--s:calc(var(--u) * .5);animation-duration:22s}
+.cube.c4{--s:calc(var(--u) * .28);animation-duration:16s;animation-direction:reverse}
+.cube i{position:absolute;inset:0;border:1.5px solid var(--red);opacity:.9}
+.cube.c2 i,.cube.c4 i{border-color:var(--blue)}
+.cube i:nth-child(1){transform:translateZ(var(--h))}
+.cube i:nth-child(2){transform:rotateY(180deg) translateZ(var(--h))}
+.cube i:nth-child(3){transform:rotateY(90deg) translateZ(var(--h))}
+.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(var(--h))}
+.cube i:nth-child(5){transform:rotateX(90deg) translateZ(var(--h))}
+.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(var(--h))}
+@keyframes spin{from{transform:rotateX(-24deg) rotateY(0deg)}to{transform:rotateX(-24deg) rotateY(360deg)}}
+
+/* Sections */
+section{padding:clamp(64px,9vw,112px) 0;border-top:1px solid var(--line)}
+.label{display:block;color:var(--red);font-size:15px;font-weight:500;margin-bottom:14px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:clamp(36px,5vw,56px)}
+.head h2,.ops h2{font-size:clamp(30px,4vw,48px);line-height:1.05}
+.head p{color:var(--mute);font-size:17px;max-width:34em}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card{background:var(--bg);padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:12px;min-height:250px;transition:background .2s}
+.card:hover{background:var(--bg2)}
+.card svg{width:36px;height:36px;color:var(--blue);flex:none}
+.card h3{font-size:21px;line-height:1.2;margin-top:auto}
+.card p{color:var(--mute);font-size:15.5px}
+.card.next{background:var(--bg2)}
+.card.next svg{color:var(--red)}
+
+.ops{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,96px)}
+.ops .intro{margin-top:20px;color:var(--mute);font-size:17px;max-width:30em}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:24px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:6px 24px}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.list b{font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:-.01em}
+.list span{color:var(--mute)}
+.caps{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(40px,5vw,64px)}
+.caps span{border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:15px;background:var(--bg2)}
+
+.contact{background:var(--red);color:#140605;border-top:0}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px;align-items:end}
+.contact h2{font-size:clamp(36px,5vw,60px);line-height:1.02}
+.contact p{margin-top:18px;font-size:18px;max-width:30em;color:#2a0c09}
+.mail{justify-self:end;text-align:right}
+.mail .btn{background:#140605;color:#fff;font-size:16px;min-height:52px;padding:0 26px}
+.mail .btn:hover{background:#000}
+.mail small{display:block;margin-top:12px;font-size:15px;color:#2a0c09;user-select:all}
+.contact a:focus-visible{outline-color:#140605}
+
+footer{padding:32px 0 40px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px}
+footer nav{gap:20px;font-size:14px}
+
+@media(max-width:900px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .stage{--u:clamp(150px,40vw,230px);justify-self:center;max-width:320px;order:-1;margin:-12px 0 -20px}
+  .head,.ops,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mail{justify-self:start;text-align:left}
+}
+@media(max-width:600px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .card{min-height:0}
+  .card h3{margin-top:6px}
+  .list li{grid-template-columns:minmax(0,1fr)}
+  .ctas .btn{flex:1 1 auto}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .cube{animation:none;transform:rotateX(-24deg) rotateY(38deg)}
+  .cube.c2{transform:rotateX(-24deg) rotateY(14deg)}
+  .cube.c3{transform:rotateX(-24deg) rotateY(56deg)}
+  .cube.c4{transform:rotateX(-24deg) rotateY(26deg)}
+}
+</style>
 </head>
 <body>
-    <div class="content_container">
-        <img src="gif.gif" class="heroimg">
-        <div class="main">Innovating Across Industries</div>
-        <div class="main2">   
-    
-            <p>LA Interactive LLC is a dynamic holding company with a diverse portfolio dedicated to empowering professionals across various industries. We specialize in creating compelling content and innovative software solutions, tailored for sectors like transportation, real estate, and more. Our common theme is straightforward: our products are easy to use and valuable to have.</p>            
-     
 
+<header id="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="LA Interactive, back to top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l11.5 6.4v13.2L16 29 4.5 22.6V9.4z" fill="none" stroke="#ff4438" stroke-width="1.8"/><path d="M16 10.2l6 3.4v6.8l-6 3.4-6-3.4v-6.8z" fill="none" stroke="#6f9fd8" stroke-width="1.8"/></svg>
+      LA Interactive
+    </a>
+    <nav aria-label="Main">
+      <a href="#focus">Focus</a>
+      <a href="#approach">Approach</a>
+      <a class="btn solid" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
 
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>We build and run software businesses.</h1>
+        <p class="lede">LA Interactive is a privately held technology company. We design, launch and operate focused products in real estate technology, AI media, mobile and consumer commerce, each one simple to use and worth paying for.</p>
+        <div class="ctas">
+          <a class="btn solid" href="#focus">See where we work</a>
+          <a class="btn ghost" href="#contact">Get in touch</a>
         </div>
-       
-
-        <!-- Contact -->
-        <div class="contact" style="
-        display: flex;
-        justify-content: center;
-        grid-gap: 6px;
-        align-items: center;
-    "><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="256" height="256" viewBox="0 0 256 256" xml:space="preserve" style="
-        width: 21px;
-        height: 21px;
-    ">
-    
-    <defs>
-    </defs>
-    <g style="stroke: none; stroke-width: 0; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;" transform="translate(1.4065934065934016 1.4065934065934016) scale(2.81 2.81)">
-        <path d="M 75.546 78.738 H 14.455 C 6.484 78.738 0 72.254 0 64.283 V 25.716 c 0 -7.97 6.485 -14.455 14.455 -14.455 h 61.091 c 7.97 0 14.454 6.485 14.454 14.455 v 38.567 C 90 72.254 83.516 78.738 75.546 78.738 z M 14.455 15.488 c -5.64 0 -10.228 4.588 -10.228 10.228 v 38.567 c 0 5.64 4.588 10.229 10.228 10.229 h 61.091 c 5.64 0 10.228 -4.589 10.228 -10.229 V 25.716 c 0 -5.64 -4.588 -10.228 -10.228 -10.228 H 14.455 z" style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: rgb(29,29,27); fill-rule: nonzero; opacity: 1;" transform=" matrix(1 0 0 1 0 0) " stroke-linecap="round"></path>
-        <path d="M 11.044 25.917 C 21.848 36.445 32.652 46.972 43.456 57.5 c 2.014 1.962 5.105 -1.122 3.088 -3.088 C 35.74 43.885 24.936 33.357 14.132 22.83 C 12.118 20.867 9.027 23.952 11.044 25.917 L 11.044 25.917 z" style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: rgb(29,29,27); fill-rule: nonzero; opacity: 1;" transform=" matrix(1 0 0 1 0 0) " stroke-linecap="round"></path>
-        <path d="M 46.544 57.5 c 10.804 -10.527 21.608 -21.055 32.412 -31.582 c 2.016 -1.965 -1.073 -5.051 -3.088 -3.088 C 65.064 33.357 54.26 43.885 43.456 54.412 C 41.44 56.377 44.529 59.463 46.544 57.5 L 46.544 57.5 z" style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: rgb(29,29,27); fill-rule: nonzero; opacity: 1;" transform=" matrix(1 0 0 1 0 0) " stroke-linecap="round"></path>
-        <path d="M 78.837 64.952 c -7.189 -6.818 -14.379 -13.635 -21.568 -20.453 c -2.039 -1.933 -5.132 1.149 -3.088 3.088 c 7.189 6.818 14.379 13.635 21.568 20.453 C 77.788 69.973 80.881 66.89 78.837 64.952 L 78.837 64.952 z" style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: rgb(29,29,27); fill-rule: nonzero; opacity: 1;" transform=" matrix(1 0 0 1 0 0) " stroke-linecap="round"></path>
-        <path d="M 14.446 68.039 c 7.189 -6.818 14.379 -13.635 21.568 -20.453 c 2.043 -1.938 -1.048 -5.022 -3.088 -3.088 c -7.189 6.818 -14.379 13.635 -21.568 20.453 C 9.315 66.889 12.406 69.974 14.446 68.039 L 14.446 68.039 z" style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: rgb(29,29,27); fill-rule: nonzero; opacity: 1;" transform=" matrix(1 0 0 1 0 0) " stroke-linecap="round"></path>
-    </g>
-    </svg><a href="mailto:team@lainteractive.co">team@lainteractive.co</a></div>
-
-    <!-- End contact -->
-
-        <div class="footer-links">
-            <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a>
-        </div>
-
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="cube c1"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="cube c2"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="cube c3"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="cube c4"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
     </div>
+  </div>
+
+  <section id="focus">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <span class="label">Where we work</span>
+          <h2>A portfolio of products across five industries.</h2>
+        </div>
+        <p>Each product serves a clear group of customers and does one job well. They share a common platform underneath, so every new product starts with the tooling already in place.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 17L18 6l13 11"/><path d="M9 14v16h18V14"/><path d="M15 30v-8h6v8"/></svg>
+          <h3>Real estate technology</h3>
+          <p>Software that helps agents and brokers price homes, prepare listing presentations and market properties.</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="8" width="28" height="20" rx="3"/><path d="M15 13.5v9l7-4.5z"/></svg>
+          <h3>AI media and video</h3>
+          <p>Generative tools that turn photos and ideas into finished video, imagery and social content.</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="10" y="3" width="16" height="30" rx="3.5"/><path d="M16 28h4"/></svg>
+          <h3>Mobile apps and games</h3>
+          <p>Consumer apps for iPhone and Android, from everyday utilities to casual games.</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 11h24l-2 19H8z"/><path d="M13 14V9a5 5 0 0110 0v5"/></svg>
+          <h3>Consumer e-commerce</h3>
+          <p>Direct-to-consumer brands with their own storefronts, email and text programs and loyal repeat customers.</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 24V12h17v12"/><path d="M20 16h7l5 5v3H20"/><circle cx="9" cy="26" r="3"/><circle cx="26" cy="26" r="3"/></svg>
+          <h3>Business and logistics software</h3>
+          <p>Practical tools for operators, such as paperwork and invoicing for transportation companies.</p>
+        </article>
+        <article class="card next">
+          <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="18" cy="18" r="13"/><path d="M18 11v14M11 18h14"/></svg>
+          <h3>What comes next</h3>
+          <p>We keep looking for markets where focused software can do a job better than what exists today.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="approach">
+    <div class="wrap ops">
+      <div>
+        <span class="label">How we operate</span>
+        <h2>A small team, one shared platform, many products.</h2>
+        <p class="intro">We run every product as part of one portfolio, and we judge decisions by how the whole grows, not any single brand.</p>
+      </div>
+      <ul class="list">
+        <li><b>Operator-led</b><span>The people who build the products also run them, talk with customers and ship improvements from their feedback.</span></li>
+        <li><b>Shared foundation</b><span>Analytics, payments, media generation and marketing systems are built once and used by every product.</span></li>
+        <li><b>Measured growth</b><span>We grow through paid and organic channels, spending against what a customer is worth over time.</span></li>
+        <li><b>Long-term ownership</b><span>We build to hold. Products are funded and improved for the long run.</span></li>
+      </ul>
+    </div>
+    <div class="wrap">
+      <div class="caps" aria-label="What we bring to every product">
+        <span>Product design and engineering</span>
+        <span>Applied AI and media generation</span>
+        <span>Performance marketing</span>
+        <span>Analytics and attribution</span>
+        <span>Email, text and lifecycle</span>
+        <span>Subscriptions and payments</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div>
+        <h2>Let's talk.</h2>
+        <p>For partnerships, press or general questions about LA Interactive, write to us and we'll get back to you.</p>
+      </div>
+      <div class="mail">
+        <a class="btn" href="mailto:team@lainteractive.co">Email us</a>
+        <small>team@lainteractive.co</small>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="yr">2026</span> LA Interactive LLC. All rights reserved.</span>
+    <nav aria-label="Legal">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+{
+  const yr = document.getElementById('yr');
+  if (yr) yr.textContent = new Date().getFullYear();
+  const hd = document.querySelector('header');
+  const onScroll = () => hd.classList.toggle('scrolled', window.scrollY > 8);
+  addEventListener('scroll', onScroll, {passive: true});
+  onScroll();
+}
+</script>
 </body>
 </html>
